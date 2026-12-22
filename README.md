@@ -11,3 +11,6 @@ This is an early interface demo, not the finished multiplayer RP game. Online se
 
 ## Build
 The GitHub Actions workflow builds a debug APK when source changes are pushed to main.
+
+
+Demo interface updated: character creation, main menu, map preview, and Arabic/English toggle. The Android APK build is handled by the GitHub Actions workflow.
