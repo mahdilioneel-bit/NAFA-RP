@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090b10"><title>NAFA RP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 15%,#30313a,#101116 48%,#07080b);color:#f5f1e8;font-family:system-ui,Arial;min-height:100vh}
+main{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:28px 20px 24px}
+header{display:flex;justify-content:space-between;align-items:center;color:#c9a85d;font-size:13px;letter-spacing:2px}
+.hero{text-align:center;margin:auto 0}.mark{font-size:54px;font-weight:900;letter-spacing:7px;color:#d6b66c;text-shadow:0 0 28px #c49a4444}.sub{color:#b9b5aa;letter-spacing:4px;font-size:12px;margin-top:4px}
+.panel{max-width:440px;width:100%;margin:34px auto 0;padding:22px;border:1px solid #8c744a66;border-radius:18px;background:#111319bb;box-shadow:0 18px 60px #0008}
+h1{font-size:20px;margin:0 0 8px}.hint{font-size:13px;color:#aaa7a0;margin:0 0 22px}
+button{width:100%;border:0;border-radius:12px;padding:15px;margin-top:10px;font-size:16px;font-weight:700;background:linear-gradient(110deg,#d8bd7c,#9b7739);color:#17130c}
+button.alt{background:#242630;color:#eee;border:1px solid #55505a}
+footer{text-align:center;color:#777;font-size:11px;letter-spacing:2px}
+</style></head>
+<body><main>
+<header><span>NAFA STUDIOS</span><span>DEMO 0.1</span></header>
+<section class="hero"><div class="mark">NAFA</div><div class="sub">ROLEPLAY</div>
+<div class="panel"><h1 id="welcome">أهلاً بك في نافا</h1><p class="hint" id="desc">عالمك. قصتك. حياتك.</p>
+<button id="start" onclick="enter()">دخول تجريبي</button><button class="alt" onclick="toggleLang()" id="lang">English</button></div></section>
+<footer>NAFA RP • EARLY MOBILE DEMO</footer></main>
+<script>
+let en=false;function toggleLang(){en=!en;document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';document.getElementById('welcome').textContent=en?'Welcome to NAFA':'أهلاً بك في نافا';document.getElementById('desc').textContent=en?'Your world. Your story.':'عالمك. قصتك. حياتك.';document.getElementById('start').textContent=en?'Enter Demo':'دخول تجريبي';document.getElementById('lang').textContent=en?'العربية':'English'}
+function enter(){alert(en?'The demo interface is ready. Game services are not connected yet.':'واجهة التجربة جاهزة. خدمات اللعبة لم يتم ربطها بعد.')}
+</script></body></html>
