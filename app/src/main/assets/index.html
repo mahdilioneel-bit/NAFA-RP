@@ -1,26 +1,46 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
+<html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#090b10"><title>NAFA RP</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 15%,#30313a,#101116 48%,#07080b);color:#f5f1e8;font-family:system-ui,Arial;min-height:100vh}
-main{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:28px 20px 24px}
-header{display:flex;justify-content:space-between;align-items:center;color:#c9a85d;font-size:13px;letter-spacing:2px}
-.hero{text-align:center;margin:auto 0}.mark{font-size:54px;font-weight:900;letter-spacing:7px;color:#d6b66c;text-shadow:0 0 28px #c49a4444}.sub{color:#b9b5aa;letter-spacing:4px;font-size:12px;margin-top:4px}
-.panel{max-width:440px;width:100%;margin:34px auto 0;padding:22px;border:1px solid #8c744a66;border-radius:18px;background:#111319bb;box-shadow:0 18px 60px #0008}
-h1{font-size:20px;margin:0 0 8px}.hint{font-size:13px;color:#aaa7a0;margin:0 0 22px}
-button{width:100%;border:0;border-radius:12px;padding:15px;margin-top:10px;font-size:16px;font-weight:700;background:linear-gradient(110deg,#d8bd7c,#9b7739);color:#17130c}
-button.alt{background:#242630;color:#eee;border:1px solid #55505a}
-footer{text-align:center;color:#777;font-size:11px;letter-spacing:2px}
-</style></head>
-<body><main>
-<header><span>NAFA STUDIOS</span><span>DEMO 0.1</span></header>
-<section class="hero"><div class="mark">NAFA</div><div class="sub">ROLEPLAY</div>
-<div class="panel"><h1 id="welcome">أهلاً بك في نافا</h1><p class="hint" id="desc">عالمك. قصتك. حياتك.</p>
-<button id="start" onclick="enter()">دخول تجريبي</button><button class="alt" onclick="toggleLang()" id="lang">English</button></div></section>
-<footer>NAFA RP • EARLY MOBILE DEMO</footer></main>
+*{box-sizing:border-box}body{margin:0;background:#090b10;color:#f4f0e7;font-family:system-ui,Arial;min-height:100vh}
+:root{--gold:#d6b66c;--muted:#aaa69d;--panel:#15171dcc;--line:#b999554d}
+header{height:58px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#0c0e13}
+.brand{font-weight:900;letter-spacing:4px;color:var(--gold);font-size:20px}.lang{background:#22242b;color:#eee;border:1px solid #555;padding:7px 12px;border-radius:9px}
+main{max-width:600px;margin:auto;padding:18px 16px 30px}.hero{min-height:205px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#35302a,#17191f 55%,#0d1018);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #d6b66c33;border-radius:50%;box-shadow:0 0 0 28px #d6b66c0b,0 0 0 58px #d6b66c08}
+.logo{font-size:52px;font-weight:950;letter-spacing:8px;color:var(--gold);z-index:1}.tag{z-index:1;color:#c4bda9;letter-spacing:5px;font-size:11px}
+.panel{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h2{font-size:17px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px;margin:0 0 14px}
+button{cursor:pointer;font:inherit}.primary{width:100%;padding:14px;border:0;border-radius:11px;background:linear-gradient(110deg,#e0c987,#9b7739);color:#17130c;font-weight:800;margin-top:9px}
+.secondary{width:100%;padding:12px;border:1px solid #55505a;border-radius:11px;background:#252832;color:#f2eee5;margin-top:9px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}.tile{border:1px solid #ffffff1c;border-radius:12px;background:#20232b;padding:14px;text-align:right;color:#f3eee3;min-height:70px}.tile b{display:block;color:var(--gold);font-size:14px}.tile small{color:var(--muted)}
+.field{width:100%;padding:13px;border-radius:10px;border:1px solid #555;background:#0e1015;color:white;margin:7px 0}
+.hidden{display:none}.status{font-size:11px;color:#9e9b91;text-align:center;margin:18px 0}
+#map{height:220px;border-radius:13px;border:1px solid var(--line);background:linear-gradient(135deg,#202b2b,#131b20);position:relative;overflow:hidden}
+.road{position:absolute;background:#555a57;height:9px;width:130%;top:50%;right:-10%;transform:rotate(-18deg);opacity:.55}.road.two{top:22%;transform:rotate(27deg)}.place{position:absolute;background:#d6b66c;color:#17130c;padding:5px 8px;border-radius:7px;font-size:11px;font-weight:700}
+</style></head><body>
+<header><div class="brand">NAFA RP</div><button class="lang" id="lang" onclick="toggleLang()">English</button></header>
+<main>
+<section id="home"><div class="hero"><div class="logo">NAFA</div><div class="tag">ROLEPLAY • LIFE SIMULATOR</div></div>
+<div class="panel"><h2 id="welcome">أهلاً بك في نافا</h2><p class="muted" id="desc">عالمك، قصتك، وحياتك تبدأ من هنا.</p>
+<button class="primary" id="start" onclick="show('create')">ابدأ التجربة</button><button class="secondary" id="settings" onclick="show('settings')">الإعدادات</button></div>
+<div class="status">نسخة واجهة تجريبية 0.1 — خدمات اللعب الجماعي غير مفعّلة بعد</div></section>
+<section id="create" class="hidden"><div class="panel"><h2 id="createTitle">إنشاء الشخصية</h2><p class="muted" id="createHint">اختر اسم شخصيتك للمتابعة في النموذج التجريبي.</p><input class="field" id="playerName" maxlength="30" placeholder="اسم الشخصية"><button class="primary" onclick="enterGame()" id="continue">متابعة</button><button class="secondary" onclick="show('home')" id="back">رجوع</button></div></section>
+<section id="game" class="hidden"><div class="panel"><h2 id="dashboard">القائمة الرئيسية</h2><p class="muted" id="hello">مرحباً بك</p><div class="grid">
+<button class="tile" onclick="show('map')"><b id="mapLabel">الخريطة</b><small>MAP</small></button>
+<button class="tile" onclick="notice('الهاتف التجريبي')"><b id="phoneLabel">الهاتف</b><small>PHONE</small></button>
+<button class="tile" onclick="notice('الوظائف والفصائل')"><b id="jobsLabel">الوظائف والفصائل</b><small>JOBS</small></button>
+<button class="tile" onclick="notice('العصابات والفعاليات')"><b id="gangLabel">العصابات والفعاليات</b><small>GANGS</small></button>
+<button class="tile" onclick="notice('المركبات')"><b id="carsLabel">مركباتي</b><small>VEHICLES</small></button>
+<button class="tile" onclick="show('settings')"><b id="settingsLabel">الإعدادات</b><small>SETTINGS</small></button>
+</div><button class="secondary" onclick="show('home')" id="exit">خروج للقائمة</button></div></section>
+<section id="map" class="hidden"><div class="road"></div><div class="road two"></div><span class="place" style="top:18%;right:12%">الشرطة</span><span class="place" style="top:65%;right:68%">المستشفى</span><span class="place" style="top:37%;right:43%">الاستيلاء 1</span><span class="place" style="top:78%;right:16%">الجيش</span><button class="secondary" style="position:absolute;bottom:8px;left:8px;width:auto" onclick="show('game')">رجوع</button></section>
+<section id="settings" class="hidden"><div class="panel"><h2 id="settingTitle">الإعدادات</h2><p class="muted" id="settingText">التحكم والصوت واللغة — خيارات تجريبية.</p><button class="secondary" onclick="show('home')" id="settingBack">رجوع</button></div></section>
+</main>
 <script>
-let en=false;function toggleLang(){en=!en;document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';document.getElementById('welcome').textContent=en?'Welcome to NAFA':'أهلاً بك في نافا';document.getElementById('desc').textContent=en?'Your world. Your story.':'عالمك. قصتك. حياتك.';document.getElementById('start').textContent=en?'Enter Demo':'دخول تجريبي';document.getElementById('lang').textContent=en?'العربية':'English'}
-function enter(){alert(en?'The demo interface is ready. Game services are not connected yet.':'واجهة التجربة جاهزة. خدمات اللعبة لم يتم ربطها بعد.')}
+let en=false;function show(id){['home','create','game','map','settings'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
+function notice(t){alert(en?t+' — demo preview only':t+' — هذه خاصية عرض تجريبي فقط')}
+function enterGame(){let n=document.getElementById('playerName').value.trim();if(!n){alert(en?'Enter a character name':'اكتب اسم الشخصية أولاً');return}document.getElementById('hello').textContent=(en?'Welcome, ':'أهلاً بك، ')+n;show('game')}
+function toggleLang(){en=!en;document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';let v={welcome:['أهلاً بك في نافا','Welcome to NAFA'],desc:['عالمك، قصتك، وحياتك تبدأ من هنا.','Your world, your story, your life starts here.'],start:['ابدأ التجربة','Start Demo'],settings:['الإعدادات','Settings'],createTitle:['إنشاء الشخصية','Create Character'],createHint:['اختر اسم شخصيتك للمتابعة في النموذج التجريبي.','Choose your character name to continue.'],continue:['متابعة','Continue'],back:['رجوع','Back'],dashboard:['القائمة الرئيسية','Main Menu'],mapLabel:['الخريطة','Map'],phoneLabel:['الهاتف','Phone'],jobsLabel:['الوظائف والفصائل','Jobs & Factions'],gangLabel:['العصابات والفعاليات','Gangs & Events'],carsLabel:['مركباتي','My Vehicles'],settingsLabel:['الإعدادات','Settings'],exit:['خروج للقائمة','Back to Home'],settingTitle:['الإعدادات','Settings'],settingText:['التحكم والصوت واللغة — خيارات تجريبية.','Controls, audio and language — demo options.'],settingBack:['رجوع','Back']};for(let k in v){let e=document.getElementById(k);if(e)e.textContent=v[k][en?1:0]}document.getElementById('lang').textContent=en?'العربية':'English';document.getElementById('playerName').placeholder=en?'Character name':'اسم الشخصية'}
 </script></body></html>
