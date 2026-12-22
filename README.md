@@ -1,16 +1,15 @@
-# NAFA RP — Android Demo
+# NAFA RP — Android Prototype
 
-This repository contains the first Android demo shell for NAFA RP.
+A mobile-first prototype for the NAFA RP concept.
 
-## Current scope
-- Arabic / English landing screen
-- Mobile-friendly visual prototype
-- Android WebView container
+## Included in this prototype
+- Top-down 2D city scene with touch movement and keyboard controls
+- Marked city locations: police HQ, hospital, army base, car dealer, market, gang base, and three capture zones
+- Demo panels for factions, gangs, jobs, phone, map, garage, housing, events, profile, and settings
+- Arabic-first interface with a language toggle
 
-This is an early interface demo, not the finished multiplayer RP game. Online servers, 3D world, accounts, and gameplay systems are not implemented yet.
+## Important limitations
+This is a local prototype wrapped in an Android WebView. It is not yet a 3D open-world game. Multiplayer servers, real accounts, persistent economy, voice chat, real vehicle physics, faction permissions, anti-cheat backend, and live mission systems still require a full game engine and server development.
 
-## Build
-The GitHub Actions workflow builds a debug APK when source changes are pushed to main.
-
-
-Demo interface updated: character creation, main menu, map preview, and Arabic/English toggle. The Android APK build is handled by the GitHub Actions workflow.
+## APK build
+GitHub Actions builds a debug APK on pushes to `main` using Java 17 and Gradle 8.7.
